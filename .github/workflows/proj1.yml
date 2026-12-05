@@ -11,9 +11,14 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y sqlite3
       - run: |
           python3 -m pip install gdown==5.2.0
-          gdown 1fY-XKzt1sqiwEzUgQelmu7yw-1ZEpAU3 -O lahman.db.zip
-          unzip lahman.db.zip
-          sha256sum lahman.db.zip lahman.db | tee dataset-sha256.txt
+          if gdown 1fY-XKzt1sqiwEzUgQelmu7yw-1ZEpAU3 -O lahman.db.zip && unzip -t lahman.db.zip; then
+            unzip lahman.db.zip
+            echo 'course Drive dataset' > dataset-source.txt
+          else
+            curl -L --fail --retry 3 https://raw.githubusercontent.com/songsi1111/CS186-proj1/834855c8a2e07e19e0f08330009cdd473767549f/lahman.db -o lahman.db
+            echo 'public dataset mirror, pinned 834855c8a2e07e19e0f08330009cdd473767549f; official Drive unavailable' > dataset-source.txt
+          fi
+          sha256sum lahman.db | tee dataset-sha256.txt
       - run: python3 test.py | tee official-tests.log
       - run: python3 scripts/check_edges.py | tee edge-tests.log
         if: always()
@@ -24,5 +29,6 @@ jobs:
           path: |
             *-tests.log
             dataset-sha256.txt
+            dataset-source.txt
             your_output/
             diffs/

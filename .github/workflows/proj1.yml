@@ -10,11 +10,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y sqlite3
       - run: |
-          curl -L --fail --retry 3 'https://drive.google.com/uc?export=download&id=1fY-XKzt1sqiwEzUgQelmu7yw-1ZEpAU3' -o lahman.db.zip
+          python3 -m pip install gdown==5.2.0
+          gdown 1fY-XKzt1sqiwEzUgQelmu7yw-1ZEpAU3 -O lahman.db.zip
           unzip lahman.db.zip
           sha256sum lahman.db.zip lahman.db | tee dataset-sha256.txt
       - run: python3 test.py | tee official-tests.log
       - run: python3 scripts/check_edges.py | tee edge-tests.log
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:

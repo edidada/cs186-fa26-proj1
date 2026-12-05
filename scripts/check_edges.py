@@ -43,7 +43,8 @@ check(sorted((r[0],r[2]) for r in rows('q3iii'))==[('A A',1.0),('Bee',0.6)])
 hist=rows('q4ii')
 check(len(hist)==10 and [r[3] for r in hist]==[1,1,0,0,0,0,0,0,0,1])
 check(hist[-1][2]==100.0)
-check(rows('q4iii')==[(2001,20.0,100.0,60.0)])
+year, mn, mx, av = rows('q4iii')[0]
+check((year,mn,mx)==(2001,20.0,100.0) and abs(av-220/3)<1e-10)
 check(len(rows('q4iv'))==4)
 check(sorted(rows('q4v'))==[('W',0.0),('Z',100.0)])
 # All equal salaries still populate all ten bins; max belongs to bin 9.

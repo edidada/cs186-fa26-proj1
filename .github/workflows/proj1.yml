@@ -18,6 +18,7 @@ jobs:
             curl -L --fail --retry 3 https://raw.githubusercontent.com/songsi1111/CS186-proj1/834855c8a2e07e19e0f08330009cdd473767549f/lahman.db -o lahman.db
             echo 'public dataset mirror, pinned 834855c8a2e07e19e0f08330009cdd473767549f; official Drive unavailable' > dataset-source.txt
           fi
+          echo '1d2e68389c132ca3c9c3fefbd20537af4a3f53ccb7485b642adcb1fcd4498a74  lahman.db' | sha256sum --check
           sha256sum lahman.db | tee dataset-sha256.txt
       - run: python3 test.py | tee official-tests.log
       - run: python3 scripts/check_edges.py | tee edge-tests.log
